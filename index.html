@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARTY-CITY-BLACK-LIGHT // Automated Canvas Matrix</title>
+    
+    <link rel="preconnect" href="https://app.snipcart.com" />
+    <link rel="preconnect" href="https://cdn.snipcart.com" />
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.4.0/default/snipcart.css" />
+
+    <style>
+        :root {
+            --black-flame: #0a0a0a;
+            --neon-green: #39ff14;
+            --neon-magenta: #ff007f;
+            --uv-purple: #8b00ff;
+            --terminal-dark: #121212;
+        }
+        body {
+            background-color: var(--black-flame);
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 15px var(--uv-purple), 0 0 25px var(--neon-green);
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 2px;
+        }
+        .promoter-tag {
+            color: var(--neon-green);
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .main-matrix {
+            max-width: 750px;
+            margin: 0 auto;
+            border: 2px solid var(--uv-purple);
+            background: var(--terminal-dark);
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(139, 0, 255, 0.2);
+        }
+        .upload-zone {
+            border: 2px dashed var(--neon-green);
+            background: #181818;
+            padding: 35px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+        .upload-zone:hover {
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 15px var(--neon-magenta);
+        }
+        h2 {
+            font-size: 1.1rem;
+            color: #fff;
+            text-align: left;
+            border-left: 4px solid var(--neon-magenta);
+            padding-left: 10px;
+            margin-top: 25px;
+        }
+        select, button {
+            background: #000;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 12px;
+            font-size: 1rem;
+            width: 100%;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+        button {
+            background: var(--neon-magenta);
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-green);
+        }
+        #previewImage {
+            max-width: 180px;
+            margin-top: 15px;
+            display: none;
+            border: 2px solid var(--neon-magenta);
+        }
+        /* Telemetry State Board */
+        .state-dashboard {
+            max-width: 750px;
+            margin: 25px auto;
+            background: #050505;
+            border: 1px solid #222;
+            padding: 20px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+        .state-title {
+            color: var(--neon-magenta);
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+        }
+        .state-line {
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .state-val { color: var(--neon-green); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PARTY-CITY-BLACK-LIGHT</h1>
+        <div class="promoter-tag">⚡ Powered by SL1TH3R RAINBOW Media Engine ⚡</div>
+    </header>
+
+    <main class="main-matrix">
+        <form id="ingestionForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" enctype="multipart/form-data">
+            
+            <h2>[STATE 01]: INGEST GRAPHIC ASSET</h2>
+            <div class="upload-zone" onclick="document.getElementById('rawAssetInput').click()">
+                <p id="uploadPrompt">✦ Drop Image File or Click to Load Canvas Source ✦</p>
+                <input type="file" id="rawAssetInput" name="canvas_raw_asset" accept="image/*" style="display:none;" required>
+                <img id="previewImage" src="#" alt="Asset Preview Matrix">
+            </div>
+
+            <h2>[STATE 02]: SELECT RUNTIME MEDIUM</h2>
+            <select id="mediumSelect" name="selected_medium_tier">
+                <option value="Poster" data-price="35.00">Premium Matte Blacklight Poster — $35.00</option>
+                <option value="Canvas" data-price="85.00">Studio Heavy-Weave UV Canvas — $85.00</option>
+                <option value="Event_Shirt" data-price="45.00">Satanic Temple Ritual Concert Tee — $45.00</option>
+            </select>
+
+            <input type="hidden" id="meta_invoice_state" name="meta_invoice_state" value="UNPAID_INITIALIZED">
+            <input type="hidden" id="meta_financial_splits" name="meta_financial_splits" value="">
+
+            <h2>[STATE 03]: EXECUTE SECURE SWAP</h2>
+            <button type="button" id="checkoutTrigger" class="snipcart-add-item"
+                data-item-id="sl1th3r-rainbow-uv-print"
+                data-item-name="SL1TH3R RAINBOW Canvas Conversion"
+                data-item-price="35.00"
+                data-item-url="/"
+                data-item-description="Bespoke blacklight manufacturing pipeline allocation."
+                data-item-custom1-name="Medium Choice"
+                data-item-custom1-value="Premium Matte Blacklight Poster"
+                data-item-custom2-name="Asset Filename"
+                data-item-custom2-value="No File Selected">
+                CONVERT TO FLUORESCENT UV
+            </button>
+        </form>
+    </main>
+
+    <section class="state-dashboard">
+        <div class="state-title">🔄 RECURSIVE ENGINE REAL-TIME UPDATE STATES</div>
+        <div class="state-line"><span>Engine Host Branch:</span> <span class="state-val">SUPRANODE00 / PARTY-CITY-BLACK-LIGHT</span></div>
+        <div class="state-line"><span>Tax Automation Allocation (15%):</span> <span class="state-val" id="stateTax">$5.25</span></div>
+        <div class="state-line"><span>Dynamic Liability Coverage (8%):</span> <span class="state-val" id="stateIns">$2.80</span></div>
+        <div class="state-line"><span>ML Model Training Reinvestment (12%):</span> <span class="state-val" id="stateML">$4.20</span></div>
+        <div class="state-line"><span>Net Progressive System Yield (30%):</span> <span class="state-val" id="stateNet">$10.50</span></div>
+        <div class="state-line"><span style="color: var(--neon-magenta);">Current Processing State:</span> <span id="runtimeState" style="color: yellow; font-weight: bold;">IDLE // WAITING FOR DATA INGESTION</span></div>
+    </section>
+
+    <script async src="https://cdn.snipcart.com/themes/v3.4.0/default/snipcart.js"></script>
+    <div id="snipcart" data-config-modal-style="side" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY" hidden></div>
+
+    <script>
+        const assetInput = document.getElementById('rawAssetInput');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const previewImage = document.getElementById('previewImage');
+        const mediumSelect = document.getElementById('mediumSelect');
+        const checkoutTrigger = document.getElementById('checkoutTrigger');
+        const runtimeState = document.getElementById('runtimeState');
+
+        // State Machine Tracking Calculations
+        function updateStateVectors(price) {
+            const cost = parseFloat(price);
+            const tax = (cost * 0.15).toFixed(2);
+            const ins = (cost * 0.08).toFixed(2);
+            const ml = (cost * 0.12).toFixed(2);
+            const net = (cost * 0.30).toFixed(2);
+
+            document.getElementById('stateTax').innerText = `$${tax}`;
+            document.getElementById('stateIns').innerText = `$${ins}`;
+            document.getElementById('stateML').innerText = `$${ml}`;
+            document.getElementById('stateNet').innerText = `$${net}`;
+
+            const analyticsPayload = `Tax: $${tax} | Ins: $${ins} | ML: $${ml} | Net: $${net}`;
+            document.getElementById('meta_financial_splits').value = analyticsPayload;
+        }
+
+        // File Selection Vector Updates
+        assetInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadPrompt.innerText = `READY: ${file.name.toUpperCase()}`;
+                runtimeState.innerText = "ASSET LOADED // READY FOR TRANSACTION EXECUTION";
+                runtimeState.style.color = "#39ff14";
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'inline-block';
+                    checkoutTrigger.setAttribute('data-item-custom2-value', file.name);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Price Delta Variant Monitoring
+        mediumSelect.addEventListener('change', function() {
+            const activeChoice = this.options[this.selectedIndex];
+            const currentPrice = activeChoice.getAttribute('data-price');
+            
+            checkoutTrigger.setAttribute('data-item-price', currentPrice);
+            checkoutTrigger.setAttribute('data-item-custom1-value', activeChoice.text);
+            
+            updateStateVectors(currentPrice);
+        });
+
+        // Hooking into Commerce Engine to fire automated file submission
+        document.addEventListener('snipcart.ready', () => {
+            Snipcart.events.on('order.completed', (order) => {
+                runtimeState.innerText = "PAID // COMMITTING DATA VECTOR SNAPSHOT TO DATA PIPELINE";
+                runtimeState.style.color = "cyan";
+                document.getElementById('meta_invoice_state').value = `PAID_REF_${order.invoiceNumber}`;
+                
+                // Dispatches file payloads instantly to your Formspree backend
+                document.getElementById('ingestionForm').submit();
+            });
+        });
+
+        // Fire up initial telemetry configuration vectors
+        updateStateVectors(35.00);
+    </script>
